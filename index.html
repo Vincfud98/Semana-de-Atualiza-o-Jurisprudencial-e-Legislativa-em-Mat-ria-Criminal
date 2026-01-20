@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana de Atualização Jurisprudencial - Grupo Ubique</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           ESTILO VISUAL IDÊNTICO AO FIGMA/PDF
+           ========================================= */
+        :root {
+            --cor-fundo-escura: #0F172A; /* Azul Marinho Profundo */
+            --cor-destaque: #D97706;     /* Dourado/Laranja */
+            --cor-texto-claro: #F8FAFC;
+            --cor-texto-escuro: #334155;
+            --borda-suave: #E2E8F0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: var(--cor-texto-escuro);
+            line-height: 1.5;
+        }
+
+        /* TIPOGRAFIA */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .titulo-secao {
+            font-size: 2.2rem;
+            text-align: center;
+            color: var(--cor-fundo-escura);
+            margin-bottom: 40px;
+        }
+
+        .texto-ui { font-family: 'Barlow', sans-serif; }
+        .texto-condensado { font-family: 'Barlow Condensed', sans-serif; }
+
+        /* COMPONENTES */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        .btn-acao {
+            display: block;
+            width: 100%;
+            background-color: var(--cor-destaque);
+            color: white;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 18px;
+            border: none;
+            border-radius: 4px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.1rem;
+        }
+        .btn-acao:hover { background-color: #b45309; }
+
+        /* HERO SECTION (DOBRA 1) */
+        .hero {
+            background-color: var(--cor-fundo-escura);
+            color: white;
+            padding: 20px 0 140px 0; /* Espaço extra embaixo para o formulário */
+            text-align: center;
+        }
+
+        .cabecalho-topo {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 60px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-weight: 300;
+        }
+
+        .selo-data {
+            display: inline-block;
+            border: 1px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* FORMULÁRIO FLUTUANTE (PÁGINA 2) */
+        .secao-captura {
+            margin-top: -100px; /* Faz o formulário subir na Hero */
+            position: relative;
+            z-index: 10;
+            padding-bottom: 60px;
+        }
+
+        .card-formulario {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 550px;
+            margin: 0 auto;
+            border-top: 5px solid var(--cor-destaque);
+        }
+
+        .card-formulario h3 {
+            text-align: center;
+            color: var(--cor-fundo-escura);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+        }
+
+        .campo { margin-bottom: 15px; }
+        .campo label {
+            display: block;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .campo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borda-suave);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* PROBLEMATIZAÇÃO (PÁGINA 3/4) */
+        .secao-problema { padding: 80px 0; background-color: white; }
+        .grid-problema {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .lista-check li {
+            list-style: none;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .icone-x { color: #ef4444; font-weight: bold; }
+        
+        .caixa-solucao {
+            background-color: var(--cor-fundo-escura);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+        .caixa-solucao h3 { color: var(--cor-destaque); margin-bottom: 15px; }
+
+        /* METODOLOGIA (PÁGINA 5) */
+        .secao-metodologia { background-color: #f8fafc; padding: 80px 0; text-align: center; }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .card-metodo {
+            background: white;
+            padding: 30px;
+            border: 1px solid var(--borda-suave);
+            border-radius: 6px;
+        }
+        .card-metodo h4 {
+            color: var(--cor-fundo-escura);
+            font-family: 'Barlow', sans-serif;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* CRONOGRAMA (PÁGINA 6, 7, 8) */
+        .secao-cronograma { padding: 80px 0; }
+        .card-dia {
+            border: 1px solid var(--borda-suave);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .cabecalho-dia {
+            background-color: var(--cor-fundo-escura);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .corpo-dia { padding: 25px; }
+        .item-aula {
+            border-bottom: 1px dashed var(--borda-suave);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .item-aula:last-child { border: none; margin: 0; padding: 0; }
+        
+        .nome-prof {
+            color: var(--cor-destaque);
+            font-weight: 700;
+            font-family: 'Barlow', sans-serif;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .box-bonus {
+            background-color: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 15px;
+            color: var(--cor-texto-escuro);
+        }
+
+        /* PÚBLICO ALVO (PÁGINA 9) */
+        .secao-alvo { background-color: var(--cor-fundo-escura); color: white; padding: 80px 0; text-align: center; }
+        .secao-alvo .card-metodo {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .secao-alvo h4 { color: var(--cor-destaque); }
+
+        /* AUTORIDADE (PÁGINA 11) */
+        .secao-autoridade { padding: 80px 0; text-align: center; }
+        
+        /* RODAPÉ (PÁGINA 12) */
+        footer {
+            background-color: black;
+            color: #64748b;
+            text-align: center;
+            padding: 60px 0 20px 0;
+            font-size: 0.9rem;
+        }
+        footer a { color: white; text-decoration: none; margin: 0 10px; }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .grid-problema, .grid-cards { grid-template-columns: 1fr; }
+            .cabecalho-topo, .cabecalho-dia { flex-direction: column; gap: 10px; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+            .card-formulario { margin: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PÁGINA 1 - HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <div class="cabecalho-topo">
+                <span>09/03/26, 10:00</span>
+                <strong>GRUPO UBIQUE</strong>
+            </div>
+            
+            <h1>Semana de Atualização Jurisprudencial e Legislativa em Matéria Criminal - Grupo Ubique</h1>
+            <p>Domine as atualizações legislativas e a "Jurisprudência de Crise" que vão definir sua aprovação e sua prática penal em apenas 3 dias.</p>
+            <p>Uma imersão jurídica de alto nível conduzida por Delegados de Polícia e especialistas, voltada a candidatos e advogados que precisam de segurança técnica sobre temas controversos e decisivos.</p>
+            
+            <div class="selo-data">09 A 11 DE MARÇO DE 2026 • EVENTO 100% ONLINE E GRATUITO</div>
+            
+            <a href="#inscricao" class="btn-acao" style="max-width: 400px; margin: 30px auto 0 auto;">GARANTIR MINHA VAGA GRATUITA</a>
+        </div>
+    </header>
+
+    <!-- PÁGINA 2 - CAPTURA -->
+    <div class="secao-captura" id="inscricao">
+        <div class="container">
+            <div class="card-formulario">
+                <h3>Você está a um passo de garantir seu lugar na linha de frente do Direito Penal.</h3>
+                <form>
+                    <div class="campo">
+                        <label>NOME COMPLETO</label>
+                        <input type="text" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="campo">
+                        <label>E-MAIL</label>
+                        <input type="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="campo">
+                        <label>TELEFONE (COM DDD)</label>
+                        <input type="tel" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <button type="submit" class="btn-acao">CONFIRMAR INSCRIÇÃO</button>
+                    <div style="text-align:center; margin-top:15px; font-size:0.8rem; color:#94a3b8;">
+                        🔒 Seus dados estão seguros. Integração oficial Ubique.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA 3 E 4 - PROBLEMATIZAÇÃO / DOR -->
+    <section class="secao-problema">
+        <div class="container">
+            <div class="grid-problema">
+                <div>
+                    <h2>Se você atua na área criminal ou estuda para concursos de elite, já percebeu isto:</h2>
+                    <p style="margin-top: 20px; font-weight: 600; color: var(--cor-texto-escuro);">Quando o estudo ignora a velocidade das mudanças nos Tribunais Superiores:</p>
+                    <ul class="lista-check" style="margin-top: 25px;">
+                        <li><span class="icone-x">☑</span> Você estuda por materiais desatualizados e marca a resposta errada na prova objetiva.</li>
+                        <li><span class="icone-x">☑</span> Perde pontos preciosos em provas orais e discursivas por não conhecer a ultima ratio do STF e STJ.</li>
+                        <li><span class="icone-x">☑</span> Sente insegurança na prática, sem saber se uma busca é legal ou se uma prisão será relaxada.</li>
+                        <li><span class="icone-x">☑</span> Confunde conceitos: O que vale para o STF nem sempre é o que o STJ decide (ex: Tema 990).</li>
+                    </ul>
+                </div>
+                <div class="caixa-solucao">
+                    <h3>A Virada / Solução</h3>
+                    <p>O problema não é falta de estudo. É falta de <strong>atualização estratégica.</strong></p>
+                    <br>
+                    <p>A aprovação em carreiras jurídicas (Magistratura, MP, Delegado, Defensoria) e a advocacia de alta performance não perdoam conhecimento obsoleto.</p>
+                    <p>Eles exigem domínio sobre as teses institucionais, as mudanças legislativas e os novos paradigmas de investigação.</p>
+                    <br>
+                    <p><strong>É exatamente essa "virada de chave" que você terá na Semana de Atualização.</strong></p>
+                    <p>Sair do estudo estático e migrar para a análise jurídica profunda e atualizada.</p>
+                    <br>
+                    <a href="#inscricao" class="btn-acao" style="font-size:0.9rem;">GARANTIR MINHA VAGA GRATUITA</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA 5 - A METODOLOGIA -->
+    <section class="secao-metodologia">
+        <div class="container">
+            <h2 class="titulo-secao">A METODOLOGIA DA SEMANA</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px; color: var(--cor-texto-escuro);">
+                O que é a Semana de Atualização Jurisprudencial e Legislativa
+            </p>
+            <p style="margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Uma imersão de 3 dias, criada para te mostrar, na prática:
+            </p>
+            
+            <div style="margin-bottom: 30px;">
+                <span style="color:#ef4444; font-weight:700; margin:0 10px;">❌ NÃO É REVISÃO RASA.</span>
+                <span style="color:#ef4444; font-weight:700; margin:0 10px;">❌ NÃO É LEITURA DE LEI SECA.</span>
+                <span style="color:#22c55e; font-weight:700; margin:0 10px;">✅ É APROFUNDAMENTO DOGMÁTICO E PRÁTICO.</span>
+            </div>
+            
+            <div class="grid-cards">
+                <div class="card-metodo">
+                    <h4>Decisões dos Tribunais</h4>
+                    <p>Como interpretar as novas decisões do STF e STJ sobre provas e prisões.</p>
+                </div>
+                <div class="card-metodo">
+                    <h4>Prática Policial</h4>
+                    <p>Os limites da atuação policial e as novas teses de defesa e acusação.</p>
+                </div>
+                <div class="card-metodo">
+                    <h4>Foco em Provas</h4>
+                    <p>Análise crítica de temas quentes para provas discursivas e orais.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#inscricao" class="btn-acao" style="max-width: 400px; margin: 0 auto;">GARANTIR MINHA VAGA GRATUITA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINAS 6, 7, 8 - CRONOGRAMA -->
+    <section class="secao-cronograma">
+        <div class="container">
+            <h2 class="titulo-secao">PROGRAMAÇÃO COMPLETA</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 1.1rem;">
+                Três dias de conteúdo denso para transformar sua visão do Processo Penal.
+            </p>
+
+            <!-- DIA 1 -->
+            <div class="card-dia">
+                <div class="cabecalho-dia">
+                    <span>📅 DIA 1 - 09/03/2026 • 🕗 20h</span>
+                    <span>INVESTIGAÇÃO FINANCEIRA E PRISÕES: O NOVO CENÁRIO</span>
+                </div>
+                <div class="corpo-dia">
+                    <div class="item-aula">
+                        <span class="nome-prof">Prof. Eduardo Fontes (Delegado de Polícia Federal)</span>
+                        <p>☑ Tema 990 do STF e o COAF: O intercâmbio de informações sem autorização judicial é lícito?</p>
+                        <p style="color: #64748b; margin-top: 5px; font-size: 0.9rem;">Limites constitucionais, divergências atuais e os impactos diretos na persecução penal (lavagem de dinheiro e corrupção).</p>
+                    </div>
+                    <div class="item-aula">
+                        <span class="nome-prof">Prof. Murilo Acquaviva (Delegado de Polícia Civil - SP)</span>
+                        <p>☑ Prisão Preventiva: As alterações legislativas recentes (Pacote Anticrime e além).</p>
+                        <p style="color: #64748b; margin-top: 5px; font-size: 0.9rem;">Novos parâmetros de fundamentação: O fim da decretação genérica e a exigência de contemporaneidade.</p>
+                    </div>
+                    <div class="box-bonus">
+                        🎁 <strong>Sorteio:</strong> Abertura oficial e sorteio de cupons.<br>
+                        🎁 <strong>Freebie:</strong> Material de apoio exclusivo da aula.
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIA 2 -->
+            <div class="card-dia">
+                <div class="cabecalho-dia">
+                    <span>📅 DIA 2 - 10/03/2026 • 🕗 20h</span>
+                    <span>A INVIOLABILIDADE DO DOMICÍLIO E A BUSCA POLICIAL</span>
+                </div>
+                <div class="corpo-dia">
+                    <div class="item-aula">
+                        <span class="nome-prof">Prof. Adriano Costa (Delegado de Polícia Civil - GO)</span>
+                        <p>☑ Busca Itinerante: Uma ferramenta de investigação eficiente ou violação de domicílio?</p>
+                        <p style="color: #64748b; margin-top: 5px; font-size: 0.9rem;">Análise da jurisprudência oscilante e a posição atual das Cortes Superiores.</p>
+                    </div>
+                    <div class="item-aula">
+                        <span class="nome-prof">Prof. Gabriel Tersi (Delegado de Polícia Civil - MA)</span>
+                        <p>☑ Busca e Apreensão Domiciliar: Parâmetros de legalidade e controle judicial.</p>
+                        <p style="color: #64748b; margin-top: 5px; font-size: 0.9rem;">Quando a entrada é válida? O standard probatório para ingresso sem mandado.</p>
+                    </div>
+                    <div class="box-bonus">
+                        🎁 <strong>Bônus:</strong> Mapas mentais do Workshop.<br>
+                        🎁 <strong>Freebie:</strong> Exemplares de degustação do "Extensivando".
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIA 3 -->
+            <div class="card-dia">
+                <div class="cabecalho-dia">
+                    <span>📅 DIA 3 - 11/03/2026 • 🕗 20h</span>
+                    <span>PROVAS DEPENDENTES DA MEMÓRIA E LEI DE DROGAS</span>
+                </div>
+                <div class="corpo-dia">
+                    <div class="item-aula">
+                        <span class="nome-prof">Prof. Marcelo Lorenço (Delegado de Polícia Civil - SP)</span>
+                        <p>☑ Reconhecimento de Pessoas (Art. 226 CPP): A mudança de paradigma do STJ.</p>
+                        <p style="color: #64748b; margin-top: 5px; font-size: 0.9rem;">Procedimento formal, nulidades absolutas e os novos limites probatórios.</p>
+                    </div>
+                    <div class="item-aula">
+                        <span class="nome-prof">Prof. Júlio Grossi (Delegado de Polícia Civil - SP)</span>
+                        <p>☑ Lei de Drogas: Condenação por tráfico exige apreensão da substância?</p>
+                        <p style="color: #64748b; margin-top: 5px; font-size: 0.9rem;">A jurisprudência sobre a materialidade delitiva e o laudo toxicológico.</p>
+                    </div>
+                    <div class="box-bonus" style="background-color: #fffbeb; color: #92400e; border: 1px solid #fde68a;">
+                        🎁 <strong>Bônus Especial:</strong> Aula Técnica Gravada – "Como estudar, organizar e memorizar jurisprudência para concursos".<br>
+                        🎁 <strong>Simulado:</strong> 1 Simulado inédito sobre os temas abordados na semana.<br>
+                        💰 <strong>Sorteio Final:</strong> 2 cupons de R$ 500,00.
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#inscricao" class="btn-acao" style="max-width: 400px; margin: 0 auto;">QUERO PARTICIPAR GRATUITAMENTE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA 9 - PÚBLICO-ALVO -->
+    <section class="secao-alvo">
+        <div class="container">
+            <h2 class="titulo-secao" style="color: white;">PARA QUEM É A SEMANA DE ATUALIZAÇÃO</h2>
+            <div class="grid-cards">
+                <div class="card-metodo">
+                    <h4>Candidatos a Concursos Jurídicos</h4>
+                    <p>Foco em Delegado de Polícia, Defensoria, Ministério Público e Magistratura. Quem precisa dominar a jurisprudência para as fases objetiva, discursiva e oral.</p>
+                </div>
+                <div class="card-metodo">
+                    <h4>Advogados Criminalistas e da Área Privada</h4>
+                    <p>Que precisam de teses defensivas atualizadas para Habeas Corpus, trancamento de inquérito e nulidades processuais.</p>
+                </div>
+                <div class="card-metodo">
+                    <h4>Estagiários e Bacharéis (OAB)</h4>
+                    <p>Que buscam entender a prática real e o conteúdo que as faculdades muitas vezes não acompanham.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA 11 - AUTORIDADE / CORPO DOCENTE -->
+    <section class="secao-autoridade">
+        <div class="container">
+            <h2 class="titulo-secao">SOBRE OS ESPECIALISTAS</h2>
+            <p style="max-width: 800px; margin: 20px auto;">
+                Uma equipe formada por Delegados de Polícia e professores renomados na preparação para concursos de elite. Profissionais que vivenciam a prática policial e dominam a teoria exigida nas bancas examinadoras.
+            </p>
+            <p style="font-weight: 700; color: var(--cor-fundo-escura); margin: 20px 0;">
+                Eduardo Fontes: Delegado Federal e referência em Doutrina Policial.<br>
+                Adriano Costa: Delegado PC-GO e autor jurídico.<br>
+                Murilo Acquaviva, Gabriel Tersi, Marcelo Lorenço e Júlio Grossi: Especialistas em investigação e Direito Processual Penal.
+            </p>
+            <p style="max-width: 800px; margin: 20px auto; font-style: italic;">
+                A Semana foi criada para quem trata o Direito Penal com seriedade, técnica e responsabilidade intelectual.
+            </p>
+        </div>
+    </section>
+
+    <!-- PÁGINA 12 - RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div style="font-weight: 800; color: white; font-size: 1.5rem; margin-bottom: 10px;">Ubique Delta</div>
+            <p>Preparação de excelência para carreiras jurídicas e policiais. Transformando estudos em aprovações de alto nível.</p>
+            <div style="margin: 30px 0;">
+                <a href="#">Quem Somos</a> | <a href="#">Cursos</a> | <a href="#">Blog</a>
+            </div>
+            <p>info@grupoubique.com</p>
+            <p style="margin-top: 20px;">© 2026 Grupo Ubique. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px;">
+                <a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
